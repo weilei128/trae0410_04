@@ -1,6 +1,9 @@
 import axios from 'axios'
 
-const API_URL = 'http://localhost:10031/api/articles'
+// 生产环境使用相对路径，通过 Nginx 代理到后端
+const API_URL = process.env.NODE_ENV === 'production' 
+  ? '/api/articles'
+  : 'http://localhost:10013/api/articles'
 
 export default {
   getAllArticles() {
